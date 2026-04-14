@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reno Budget · Timeline</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">Reno Budget <small>Q4 2026 handover</small></div>
+    <nav>
+      <a href="/" data-page="dashboard">Dashboard</a>
+      <a href="/items.html" data-page="items">Items</a>
+      <a href="/layout.html" data-page="layout">Layout</a>
+      <a href="/timeline.html" data-page="timeline">Timeline</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Timeline</h1>
+    <h2>Key milestones — adjust dates inline</h2>
+    <div id="list"></div>
+  </main>
+  <script type="module">
+    import { setActiveNav, daysUntil } from "/js/api.js";
+    setActiveNav("timeline");
+
+    const defaults = [
+      { title: "Key collection", date: "2026-10-01", note: "Q4 2026 handover (target)" },
+      { title: "Cabinetry quote lock-in", date: "2026-08-15", note: "MOCOF Premium Package RM 50,000" },
+      { title: "Renovation start", date: "2026-10-15", note: "Kick off electrical, tiling, cabinetry" },
+      { title: "Furniture + appliances delivery", date: "2026-12-01", note: "Schedule after reno dust settles" },
+      { title: "Move-in", date: "2026-12-20", note: "Target" },
+    ];
+    const LS = "reno_timeline_v1";
+    const items = (() => {
+      try { return JSON.parse(localStorage.getItem(LS)) || defaults; }
+      catch { return defaults; }
+    })();
+
+    const list = document.getElementById("list");
+    function render() {
+      list.innerHTML = items.map((m, idx) => {
+        const d = daysUntil(m.date);
+        const past = d < 0;
+        return `<div class="milestone ${past ? "done" : ""}">
+          <div>
+            <div><strong>${escape(m.title)}</strong></div>
+            <div class="when">${m.date} · ${escape(m.note || "")}</div>
+          </div>
+          <div class="days">${past ? "—" : d + " days"}</div>
+        </div>`;
+      }).join("");
+    }
+    function escape(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reno Budget · Items</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">Reno Budget <small>Q4 2026 handover</small></div>
+    <nav>
+      <a href="/" data-page="dashboard">Dashboard</a>
+      <a href="/items.html" data-page="items">Items</a>
+      <a href="/layout.html" data-page="layout">Layout</a>
+      <a href="/timeline.html" data-page="timeline">Timeline</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <div>
+        <h1>All Items</h1>
+        <div class="meta" id="syncMeta">Loading…</div>
+      </div>
+      <div>
+        <button class="btn" id="refreshBtn">↻ Refresh</button>
+        <a class="btn primary" id="sheetLink" target="_blank" rel="noopener">Edit in Google Sheet ↗</a>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:18px; color:var(--muted); font-size:13px">
+      Source of truth is the Google Sheet. Edit there — this page auto-refreshes on load.
+    </div>
+    <div id="content" class="loading">Loading items…</div>
+  </main>
+
+  <script type="module" src="/js/items.js"></script>
+</body>
+</html>

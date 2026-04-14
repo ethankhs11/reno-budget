@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reno Budget · Layout</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">Reno Budget <small>Q4 2026 handover</small></div>
+    <nav>
+      <a href="/" data-page="dashboard">Dashboard</a>
+      <a href="/items.html" data-page="items">Items</a>
+      <a href="/layout.html" data-page="layout">Layout</a>
+      <a href="/timeline.html" data-page="timeline">Timeline</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Floor Plan</h1>
+    <div class="meta" style="margin-bottom:18px">Master Bedroom 183 sf · Bedrooms 1 &amp; 2 at 109 sf each · 2 bathrooms · Living · Dining · Dry Kitchen · Wet Kitchen / Yard · Balcony · Foyer</div>
+
+    <div class="floorplan">
+      <img src="/img/floorplan-1.png" alt="Floor plan — labelled rooms" onerror="this.replaceWith(Object.assign(document.createElement('div'), {className:'card',textContent:'floorplan-1.png not found. Save the labelled floor-plan image to public/img/floorplan-1.png.'}))" />
+      <img src="/img/floorplan-2.png" alt="Floor plan — dimensions" onerror="this.replaceWith(Object.assign(document.createElement('div'), {className:'card',textContent:'floorplan-2.png not found. Save the dimensions floor-plan image to public/img/floorplan-2.png.'}))" />
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h3>Ask Claude about the layout</h3>
+      <div style="display:flex; gap:10px; margin-top:10px">
+        <input id="q" type="text" placeholder="e.g. Where should I put the washing machine?" style="flex:1; padding:10px 12px; background:var(--panel-2); border:1px solid var(--border); color:var(--text); border-radius:8px;" />
+        <button class="btn primary" id="askBtn">Ask Claude ↗</button>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { setActiveNav } from "/js/api.js";
+    setActiveNav("layout");
+
+    const PLAN = `Floor plan summary (Malaysian condo, ~1050 sqft, 3 bedrooms, 2 baths):
+- Master Bedroom (183 sf) with ensuite bathroom, rain shower, ceiling fan, wardrobe
+- Bedroom 1 (109 sf) — used as a workstation/study
+- Bedroom 2 (109 sf) — guest room
+- Bathroom 2 (shared)
+- Living (with balcony)
+- Dining
+- Dry Kitchen (adjacent to dining)
+- Wet Kitchen / Yard (behind a sliding/flexi door from dry kitchen)
+- Foyer at entrance
+Dimensions: overall ~14.2m x 7.3m. Key walls: Balcony 4175mm width, Bedroom 2 3050mm, Master 3050mm, Yard 2525mm deep.`;
+
+    document.getElementById("askBtn").addEventListener("click", () => {
+      const q = document.getElementById("q").value.trim() || "Give me layout suggestions for this condo.";
+      const prompt = `${PLAN}\n\nMy question: ${q}`;
+      window.open("https://claude.ai/new?q=" + encodeURIComponent(prompt), "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>

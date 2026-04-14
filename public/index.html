@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reno Budget · Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">Reno Budget <small>Q4 2026 handover</small></div>
+    <nav>
+      <a href="/" data-page="dashboard">Dashboard</a>
+      <a href="/items.html" data-page="items">Items</a>
+      <a href="/layout.html" data-page="layout">Layout</a>
+      <a href="/timeline.html" data-page="timeline">Timeline</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <div>
+        <h1>Renovation Dashboard</h1>
+        <div class="meta" id="syncMeta">Loading…</div>
+      </div>
+      <div>
+        <button class="btn" id="refreshBtn">↻ Refresh from Sheet</button>
+        <button class="btn primary" id="askClaudeBtn">Ask Claude for insights ↗</button>
+      </div>
+    </div>
+
+    <div id="content" class="loading">Loading budget from Google Sheet…</div>
+
+    <template id="tpl-body">
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Total Budget</h3>
+          <div class="stat" data-t="total">—</div>
+          <div class="meta" id="itemCount"></div>
+        </div>
+        <div class="card">
+          <h3>Self-funded (RM 50,000 target)</h3>
+          <div class="stat" data-t="self">—</div>
+          <div class="bar"><span class="self" id="selfBar"></span><span class="fin" id="finBar"></span></div>
+          <div class="legend">
+            <span><span class="dot" style="background:var(--accent-2)"></span>Self-funded (RM 50k)</span>
+            <span><span class="dot" style="background:var(--warn)"></span>Needs financing</span>
+          </div>
+          <div class="meta" id="excludedMeta" style="margin-top:10px"></div>
+        </div>
+        <div class="card">
+          <h3>Days to Handover</h3>
+          <div class="stat" data-t="days">—</div>
+          <div class="meta">Target: 1 Oct 2026 (Q4 start)</div>
+        </div>
+      </div>
+
+      <div class="grid cols-2" style="margin-top:16px">
+        <div class="card">
+          <h3>Spend by Category</h3>
+          <div class="chart-wrap"><canvas id="pie"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Immediate vs Later</h3>
+          <div class="chart-wrap"><canvas id="bar"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Category totals (ticked items only)</h3>
+        <table class="items">
+          <thead><tr><th>Category</th><th class="num">Items</th><th class="num">In Budget</th></tr></thead>
+          <tbody id="catTable"></tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Excluded — deferred / not in current budget</h3>
+        <div class="meta" style="margin-bottom:10px">Untick in the Sheet means "figure out later". These items are not counted in the total above.</div>
+        <table class="items">
+          <thead><tr><th>Item</th><th>Category</th><th class="num">If bought</th></tr></thead>
+          <tbody id="excludedTable"></tbody>
+        </table>
+      </div>
+    </template>
+  </main>
+
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+name = "reno-budget"
+compatibility_date = "2024-10-01"
+pages_build_output_dir = "public"
+
+[vars]
+SHEET_RANGE = "Sheet1!B3:I200"
+SHEET_ID = "1u5xyhWfufl_ljhgiU_XJWbwwp6hXYXFf-CdvsWPAW60"
+
+# Secrets (set in Pages dashboard or via `wrangler pages secret put <NAME>`):
+#   GOOGLE_SA_EMAIL        service-account email
+#   GOOGLE_SA_PRIVATE_KEY  full PEM private key (-----BEGIN PRIVATE KEY----- ...)
